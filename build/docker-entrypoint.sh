@@ -218,14 +218,17 @@ add_history() {
 
 set_ovip() {
 	cc_file="$1"
-	ip_file="$ovpn_data/.ovip"
+	username_hash=$(printf '%s' "$username" | sha256sum)
+	username_hash="${username_hash%% *}"
+	ip_file="$ovpn_data/.ovip-$username_hash"
+	claimed_ip_file="$ip_file.$$"
 
-	if [ -f "$ip_file" ]; then
-		ipaddr=$(cat $ip_file)
+	if mv "$ip_file" "$claimed_ip_file" 2>/dev/null; then
+		ipaddr=$(cat "$claimed_ip_file")
 		if [ -n "$ipaddr" ]; then
 			echo "ifconfig-push $ipaddr $ifconfig_netmask" >$cc_file
-			rm -rf $ip_file
 		fi
+		rm -f "$claimed_ip_file"
 	fi
 }
 

@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"crypto/sha256"
 	"crypto/subtle"
 	"database/sql"
 	"encoding/base64"
@@ -35,6 +36,39 @@ type User struct {
 	LastLoginAt  *time.Time `json:"lastLoginAt,omitempty" form:"lastLoginAt,omitempty"`
 	CreatedAt    time.Time  `json:"createdAt,omitempty" form:"createdAt,omitempty"`
 	UpdatedAt    time.Time  `json:"updatedAt,omitempty" form:"updatedAt,omitempty"`
+}
+
+func queueClientIP(dataDir, username, ipAddr string) error {
+	destination := queuedClientIPPath(dataDir, username)
+	if ipAddr == "" {
+		err := os.Remove(destination)
+		if os.IsNotExist(err) {
+			return nil
+		}
+		return err
+	}
+
+	tmp, err := os.CreateTemp(dataDir, ".ovip-*")
+	if err != nil {
+		return err
+	}
+	tmpPath := tmp.Name()
+	defer os.Remove(tmpPath)
+
+	if _, err := tmp.WriteString(ipAddr); err != nil {
+		tmp.Close()
+		return err
+	}
+	if err := tmp.Close(); err != nil {
+		return err
+	}
+
+	return os.Rename(tmpPath, destination)
+}
+
+func queuedClientIPPath(dataDir, username string) string {
+	usernameHash := sha256.Sum256([]byte(username))
+	return path.Join(dataDir, fmt.Sprintf(".ovip-%x", usernameHash))
 }
 
 func (u *User) BeforeSave(tx *gorm.DB) (err error) {
@@ -218,8 +252,8 @@ func (u *User) Login(clogin bool) error {
 				}
 			}
 
-			if u.IpAddr != "" {
-				os.WriteFile(path.Join(ovData, ".ovip"), []byte(u.IpAddr), 0644)
+			if err := queueClientIP(ovData, u.Username, u.IpAddr); err != nil {
+				return fmt.Errorf("保存客户端固定 IP 失败: %w", err)
 			}
 
 			var ovconfig sql.NullString
