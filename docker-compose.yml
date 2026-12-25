@@ -1,15 +1,11 @@
 services:
   openvpn:
-    image: yyxx/openvpn
+    image: yyxx/ovgo
     cap_add:
       - NET_ADMIN
     ports:
-      - "1194:1194/udp"
-      - "8833:8833"
-    environment:
-      - ADMIN_USERNAME=admin
-      - ADMIN_PASSWORD=admin
-      - OVPN_GATEWAY=false
+      - '1194:1194/udp'
+      - '8833:8833'
     volumes:
       - ./data:/data
       - /etc/localtime:/etc/localtime:ro

@@ -4,10 +4,10 @@
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>OpenVPN-WEB</title>
-    <link rel="icon" href="static/cropped-openvpn-32x32.png" sizes="32x32" />
-    <link rel="icon" href="static/cropped-openvpn-192x192.png" sizes="192x192" />
-    <link rel="apple-touch-icon" href="static/cropped-openvpn-180x180.png" />
+    <title>OVGO</title>
+    <link rel="icon" href="static/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="static/favicon-192x192.png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="static/favicon-180x180.png" />
     <link rel="stylesheet" type="text/css" href="static/css/bootstrap.min.css" />
     <link rel="stylesheet" type="text/css" href="static/css/gocaptcha.global.css" />
     <link rel="stylesheet" type="text/css" href="static/css/index.css" />
@@ -52,6 +52,23 @@
         z-index: 9999;
         background: rgba(0, 0, 0, 0.5);
       }
+
+      /* latin */
+      @font-face {
+        font-family: 'Frijole';
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url('static/webfonts/Frijole-Regular-400.woff2') format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+          U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+
+      .login-logo {
+        font-family: 'Frijole';
+        font-size: 52px;
+        font-weight: 400;
+      }
     </style>
   </head>
 
@@ -63,7 +80,7 @@
             <div class="card shadow-2-strong" style="border-radius: 1rem">
               <div class="card-body p-5 text-center">
                 <form>
-                  <h3 class="mb-5">OpenVPN WEB</h3>
+                  <h3 class="mb-5 login-logo">OVGO</h3>
 
                   <div data-mdb-input-init class="form-outline mb-4">
                     <input

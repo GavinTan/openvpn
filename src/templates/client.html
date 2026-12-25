@@ -4,10 +4,10 @@
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>OpenVPN-WEB</title>
-    <link rel="icon" href="static/cropped-openvpn-32x32.png" sizes="32x32" />
-    <link rel="icon" href="static/cropped-openvpn-192x192.png" sizes="192x192" />
-    <link rel="apple-touch-icon" href="static/cropped-openvpn-180x180.png" />
+    <title>OVGO</title>
+    <link rel="icon" href="static/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="static/favicon-192x192.png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="static/favicon-180x180.png" />
     <link rel="stylesheet" type="text/css" href="static/css/bootstrap.min.css" />
     <link rel="stylesheet" href="static/css/index.css" />
     <style>
@@ -408,11 +408,11 @@
         new QRious({
           element: document.getElementById('qrcode'),
           value:
-            'otpauth://totp/openvpn-web:' +
+            'otpauth://totp/ovgo:' +
             data.user.username +
             '?algorithm=SHA1&digits=6&period=30&secret=' +
             encodeURIComponent(data.user.mfaSecret) +
-            '&issuer=openvpn-web',
+            '&issuer=ovgo',
           size: 200,
         });
 

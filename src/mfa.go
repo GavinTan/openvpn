@@ -6,7 +6,7 @@ import (
 
 func GenMfa(user string) (secret string, err error) {
 	key, err := totp.Generate(totp.GenerateOpts{
-		Issuer:      "openvpn-web",
+		Issuer:      "ovgo",
 		AccountName: user,
 	})
 	if err != nil {

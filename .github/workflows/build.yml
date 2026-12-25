@@ -10,40 +10,40 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
-      - uses: actions/setup-go@v6
+      - uses: actions/setup-go@v7
         with:
-          go-version-file: 'src/openvpn-web/go.mod'
+          go-version-file: 'src/go.mod'
 
-      - name: Build openvpn-web
-        uses: goreleaser/goreleaser-action@v6
+      - name: Build ovgo
+        uses: goreleaser/goreleaser-action@v7
         with:
-          workdir: src/openvpn-web
+          workdir: src
           distribution: goreleaser
           version: '~> v2'
           args: release --clean --skip=validate
         env:
           GITHUB_TOKEN: ${{ secrets.ACTION_TOKEN }}
 
-      - uses: docker/login-action@v3
+      - uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
       - name: Setup QEMU
-        uses: docker/setup-qemu-action@v3
+        uses: docker/setup-qemu-action@v4
 
       - name: Setup Buildx
-        uses: docker/setup-buildx-action@v3
+        uses: docker/setup-buildx-action@v4
 
       - name: Set Version
         run: echo VERSION=`git describe --tags --always` >> $GITHUB_ENV
 
       - name: Build and push image
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: ./build
           file: ./build/Dockerfile
@@ -57,5 +57,5 @@ jobs:
           build-args: |
             VERSION=${{ env.VERSION }}
           tags: |
-            ${{ secrets.DOCKERHUB_USERNAME }}/openvpn:latest
-            ${{ secrets.DOCKERHUB_USERNAME }}/openvpn:${{ env.VERSION }}
+            ${{ secrets.DOCKERHUB_USERNAME }}/ovgo:latest
+            ${{ secrets.DOCKERHUB_USERNAME }}/ovgo:${{ env.VERSION }}

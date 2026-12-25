@@ -4,7 +4,7 @@
 dist
 bin
 ovpn.db
-/src/openvpn-web/openvpn-web
-/src/openvpn-web/openvpn-web.exe
+/src/ovgo
+/src/ovgo.exe
 config.json
 

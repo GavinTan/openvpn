@@ -1,4 +1,4 @@
-# openvpn
+# ovgo
 
 ![image-20240529110841439](https://raw.githubusercontent.com/GavinTan/files/master/picgo/image-20240529110841439.png)
 
@@ -56,7 +56,7 @@ docker run -d \
   -p 1194:1194/udp \
   -p 8833:8833 \
   -v $(pwd)/data:/data \
-  yyxx/openvpn
+  yyxx/ovgo
 ```
 
 ### compose
@@ -72,7 +72,7 @@ docker run -d \
   ```yaml
   services:
     openvpn:
-      image: yyxx/openvpn
+      image: yyxx/ovgo
       cap_add:
         - NET_ADMIN
       ports:
@@ -103,7 +103,7 @@ docker run -d \
 ```bash
 services:
   openvpn:
-    image: yyxx/openvpn
+    image: yyxx/ovgo
     cap_add:
       - NET_ADMIN
     ports:

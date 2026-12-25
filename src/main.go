@@ -106,7 +106,7 @@ var (
 	cc     = cache.New(5*time.Minute, 10*time.Minute)
 	db     *gorm.DB
 	logger = gLogger.New(
-		log.New(os.Stdout, "[OPENVPN-WEB] "+time.Now().Format("2006-01-02 15:04:05.000")+" MAIN ", 0),
+		log.New(os.Stdout, "[OVGO] "+time.Now().Format("2006-01-02 15:04:05.000")+" MAIN ", 0),
 		gLogger.Config{
 			SlowThreshold:             time.Second,
 			LogLevel:                  gLogger.Error,
@@ -520,7 +520,7 @@ func main() {
 		if param.Latency > time.Minute {
 			param.Latency = param.Latency.Truncate(time.Second)
 		}
-		return fmt.Sprintf("[OPENVPN-WEB] %v GIN |%s %3d %s| %13v | %15s |%s %-7s %s %#v\n%s",
+		return fmt.Sprintf("[OVGO] %v GIN |%s %3d %s| %13v | %15s |%s %-7s %s %#v\n%s",
 			param.TimeStamp.Format("2006-01-02 15:04:05.000"),
 			statusColor, param.StatusCode, resetColor,
 			param.Latency,
